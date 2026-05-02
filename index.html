@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Arcadia Quiz</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 60px;
+      background: #f5f5f5;
+    }
+    h1 { color: #2c3e50; }
+    .domanda { font-size: 1.4em; margin: 30px 0; }
+    input {
+      padding: 10px;
+      font-size: 1em;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      margin-left: 10px;
+      cursor: pointer;
+      background: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    #risultato { font-size: 1.2em; margin-top: 20px; }
+    #punteggio { font-size: 1em; color: #555; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Arcadia Quiz</h1>
+  <div class="domanda" id="domanda"></div>
+  <input type="text" id="risposta" placeholder="La tua risposta">
+  <button onclick="controlla()">Conferma</button>
+  <div id="risultato"></div>
+  <div id="punteggio"></div>
+
+  <script>
+    const domande = [
+      { testo: "Quanto fa 7 × 8?", risposta: "56" },
+      { testo: "Quanto fa 12 + 15?", risposta: "27" },
+      { testo: "Quanto fa 100 ÷ 4?", risposta: "25" },
+      { testo: "Quanto fa 9²?", risposta: "81" },
+    ];
+
+    let indice = 0;
+    let punti = 0;
+
+    function mostraDomanda() {
+      document.getElementById("domanda").textContent = domande[indice].testo;
+      document.getElementById("risposta").value = "";
+      document.getElementById("risultato").textContent = "";
+    }
+
+    function controlla() {
+      const risposta = document.getElementById("risposta").value.trim();
+      if (risposta === domande[indice].risposta) {
+        document.getElementById("risultato").textContent = "✅ Corretto!";
+        punti++;
+      } else {
+        document.getElementById("risultato").textContent = "❌ Sbagliato! La risposta era " + domande[indice].risposta;
+      }
+      indice++;
+      document.getElementById("punteggio").textContent = "Punteggio: " + punti + "/" + indice;
+      if (indice < domande.length) {
+        setTimeout(mostraDomanda, 1500);
+      } else {
+        setTimeout(() => {
+          document.getElementById("domanda").textContent = "Quiz finito! Hai totalizzato " + punti + "/" + domande.length;
+          document.getElementById("risposta").style.display = "none";
+        }, 1500);
+      }
+    }
+
+    mostraDomanda();
+  </script>
+</body>
+</html>
