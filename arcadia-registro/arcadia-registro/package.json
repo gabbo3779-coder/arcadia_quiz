@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.13",
+    "tailwindcss": "^4.2.4"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.105.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.14.0",
+    "react-router-dom": "^7.14.2",
+    "tailwind-merge": "^3.5.0"
+  }
+}
